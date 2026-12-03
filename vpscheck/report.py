@@ -79,7 +79,8 @@ def note(ticket, customer_says, reach=None, reach_findings=None, inside=None, in
              f"**Customer says:** {customer_says}", "",
              f"**Suspected layer:** {top.get('layer', 'unknown')}. {top.get('summary', '')}", ""]
     if reach:
-        lines += [f"**Outside-in, from support ({reach['checked_at']}), target {reach['host']}" + (f" ({reach['ip']})" if reach.get("ip") and reach["ip"] != reach["host"] else "") + ":**", ""]
+        ip = f" ({reach['ip']})" if reach.get("ip") and reach["ip"] != reach["host"] else ""
+        lines += [f"**Outside-in, from support ({reach['checked_at']}), target {reach['host']}{ip}:**", ""]
         lines += [f"- {e}" for f in reach_findings for e in f["evidence"]]
         lines.append("")
     if inside:
