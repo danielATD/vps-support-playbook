@@ -1,0 +1,42 @@
+name: VPS lab
+
+# Starts two lab VPS (Ubuntu 24.04 and Debian 12) with Docker Compose on a GitHub hosted runner, breaks them one
+# ticket at a time, diagnoses each from outside and inside, writes the escalation note, fixes it and checks again.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["lab/**", "vpscheck/**", ".github/workflows/lab.yml"]
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: traceroute for the path check
+        run: sudo apt-get update -q && sudo apt-get install -y -q traceroute
+      - name: Start the lab
+        run: |
+          docker compose -f lab/docker-compose.yml up -d --build
+          sleep 5
+          docker compose -f lab/docker-compose.yml ps | tee compose-ps.txt
+      - name: Break, diagnose, fix, check again
+        run: python lab/scenarios.py run/lab
+      - name: Container state
+        if: always()
+        run: |
+          mkdir -p run/lab
+          mv compose-ps.txt run/lab/ || true
+          docker exec vps-ubuntu cat /etc/os-release > run/lab/os-vps-ubuntu.txt || true
+          docker exec vps-debian cat /etc/os-release > run/lab/os-vps-debian.txt || true
+      - name: Stop the lab
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vps-lab-run
+          path: run/lab/

@@ -1,0 +1,18 @@
+[project]
+name = "vps-support-playbook"
+version = "0.1.0"
+description = "Outside-in and inside-out checks for VPS support tickets, ticket macros in plain English, and a Windows Server RDP check."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 170
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"vpscheck/macros.py" = ["E501"]
+"vpscheck/verdict.py" = ["E501"]  # replies to the customer stay on one line
+"lab/scenarios.py" = ["E501"]
+"tests/*" = ["E501"]

@@ -1,0 +1,24 @@
+# Two lab "VPS" on their own network: Ubuntu 24.04 and Debian 12. The runner plays the support technician.
+services:
+  vps-ubuntu:
+    build: { context: ., args: { BASE: "ubuntu:24.04" } }
+    container_name: vps-ubuntu
+    hostname: vps-ubuntu
+    init: true
+    cap_add: [NET_ADMIN]
+    tmpfs: ["/data:size=32m"]
+    volumes: ["..:/opt/playbook:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.11 } }
+  vps-debian:
+    build: { context: ., args: { BASE: "debian:12" } }
+    container_name: vps-debian
+    hostname: vps-debian
+    init: true
+    cap_add: [NET_ADMIN]
+    tmpfs: ["/data:size=32m"]
+    volumes: ["..:/opt/playbook:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.12 } }
+networks:
+  lab:
+    name: vps-lab
+    ipam: { config: [{ subnet: 172.30.0.0/24 }] }

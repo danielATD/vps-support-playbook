@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Lint
+        run: pip install ruff==0.8.4 && ruff check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Macro pages match the catalog
+        run: python -m vpscheck macros --check macros
+      - name: Outside-in check from the runner to a public host
+        run: python -m vpscheck reach github.com --ports 22,443 --tls 443 --count 3 || echo "exit code $?"
+      - name: Inside check on the runner (Ubuntu)
+        run: python -m vpscheck inside --service ssh --port 22 --path / || echo "exit code $?"
+      - name: Shell lint
+        run: shellcheck lab/start.sh
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pester 5 and PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.5.0 -Force -Scope CurrentUser -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+      - name: Lint PowerShell
+        shell: pwsh
+        run: |
+          $r = Invoke-ScriptAnalyzer -Path windows -Recurse -Severity Warning,Error
+          $r | Format-Table -AutoSize
+          if ($r) { exit 1 }
+      - name: Pester tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force windows-run | Out-Null
+          $c = New-PesterConfiguration
+          $c.Run.Path = 'windows/tests'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Detailed'
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputPath = 'windows-run/pester-results.xml'
+          Invoke-Pester -Configuration $c 6>&1 | Tee-Object windows-run/pester-output.txt
+      - name: RDP check as the runner comes, then turn RDP on and check again
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber | Format-List | Tee-Object windows-run/os.txt
+          "### Before" | Tee-Object windows-run/rdp-before.txt
+          ./windows/Invoke-RdpCheck.ps1 | Tee-Object windows-run/rdp-before.txt -Append
+          "exit code $LASTEXITCODE" | Tee-Object windows-run/rdp-before.txt -Append
+          ./windows/Invoke-RdpCheck.ps1 -Json -OutFile windows-run/rdp-before.json
+          "### Fix" | Tee-Object windows-run/rdp-fix.txt
+          $cmds = @(
+            "Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0",
+            "Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'",
+            "Start-Service TermService"
+          )
+          foreach ($c in $cmds) { "PS> $c" | Tee-Object windows-run/rdp-fix.txt -Append; Invoke-Expression $c }
+          Start-Sleep -Seconds 5
+          "### After" | Tee-Object windows-run/rdp-after.txt
+          ./windows/Invoke-RdpCheck.ps1 | Tee-Object windows-run/rdp-after.txt -Append
+          "exit code $LASTEXITCODE" | Tee-Object windows-run/rdp-after.txt -Append
+          ./windows/Invoke-RdpCheck.ps1 -Json -OutFile windows-run/rdp-after.json
+          "### Firewall rule off, service still running" | Tee-Object windows-run/rdp-firewall.txt
+          Disable-NetFirewallRule -DisplayGroup 'Remote Desktop'
+          ./windows/Invoke-RdpCheck.ps1 | Select-Object -Last 3 | Tee-Object windows-run/rdp-firewall.txt -Append
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-runner-rdp
+          path: windows-run/
