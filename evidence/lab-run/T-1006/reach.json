@@ -1,0 +1,68 @@
+{
+  "result": {
+    "host": "172.30.0.12",
+    "checked_at": "2026-12-03 20:03 UTC",
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "172.30.0.12"
+      ],
+      "literal": true,
+      "ms": 0.0,
+      "error": null
+    },
+    "ip": "172.30.0.12",
+    "ping": {
+      "sent": 5,
+      "received": 0,
+      "avg_ms": null,
+      "max_ms": null
+    },
+    "ports": [
+      {
+        "port": 22,
+        "state": "timeout",
+        "ms": 3004.6,
+        "error": "timed out"
+      },
+      {
+        "port": 80,
+        "state": "timeout",
+        "ms": 3003.3,
+        "error": "timed out"
+      }
+    ],
+    "tls": null,
+    "trace": {
+      "tool": "traceroute",
+      "lines": [
+        "traceroute to 172.30.0.12 (172.30.0.12), 12 hops max, 60 byte packets",
+        " 1  *",
+        " 2  *",
+        " 3  *",
+        " 4  *",
+        " 5  *",
+        " 6  *",
+        " 7  *",
+        " 8  *",
+        " 9  *",
+        "10  *",
+        "11  *",
+        "12  *"
+      ]
+    }
+  },
+  "verdict": [
+    {
+      "layer": "network",
+      "summary": "Nothing answers on 172.30.0.12: no ping replies and every port times out.",
+      "next": "Check the power state and the console in the panel. If the VPS is running and its console works, escalate to the network team with this note.",
+      "customer": "Your server is not answering from our side either, so this is not your computer or your internet. I am checking the server and the network path now.",
+      "evidence": [
+        "ping 0/5",
+        "TCP 22 (SSH) timeout",
+        "TCP 80 (HTTP) timeout"
+      ]
+    }
+  ]
+}

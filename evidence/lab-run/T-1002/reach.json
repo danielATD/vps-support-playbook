@@ -1,0 +1,56 @@
+{
+  "result": {
+    "host": "172.30.0.12",
+    "checked_at": "2026-12-03 20:02 UTC",
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "172.30.0.12"
+      ],
+      "literal": true,
+      "ms": 0.0,
+      "error": null
+    },
+    "ip": "172.30.0.12",
+    "ping": {
+      "sent": 5,
+      "received": 5,
+      "avg_ms": 0.061,
+      "max_ms": 0.062
+    },
+    "ports": [
+      {
+        "port": 22,
+        "state": "timeout",
+        "ms": 3004.6,
+        "error": "timed out"
+      },
+      {
+        "port": 80,
+        "state": "open",
+        "ms": 0.2,
+        "error": null
+      }
+    ],
+    "tls": null,
+    "trace": {
+      "tool": "traceroute",
+      "lines": [
+        "traceroute to 172.30.0.12 (172.30.0.12), 12 hops max, 60 byte packets",
+        " 1  172.30.0.12  0.037 ms"
+      ]
+    }
+  },
+  "verdict": [
+    {
+      "layer": "firewall",
+      "summary": "The server is up (port 80 (HTTP) open) but port 22 (SSH) gets no answer at all: something drops it.",
+      "next": "Check the server firewall (iptables, ufw, Windows Firewall) and any rule in the panel. Ask the customer if they changed firewall settings or installed security software.",
+      "customer": "Your server is online, but a firewall rule is blocking the remote access port. Did you change any firewall or security settings recently? I am checking the rules now.",
+      "evidence": [
+        "TCP 22 (SSH) timeout after 3004.6 ms",
+        "reachable: port 80 (HTTP) open"
+      ]
+    }
+  ]
+}

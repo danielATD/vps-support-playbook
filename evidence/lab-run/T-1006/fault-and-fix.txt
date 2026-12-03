@@ -1,0 +1,3 @@
+# T-1006  fault: VPS cut off the network (docker network disconnect)
+$ docker network disconnect vps-lab vps-debian  (exit 0)
+$ docker network connect --ip 172.30.0.12 vps-lab vps-debian  (exit 0)

@@ -1,0 +1,12 @@
+vpscheck reach 172.30.0.12   2026-12-03 20:03 UTC
+
+  DNS             ok        172.30.0.12 (IP given)
+  Ping            NO REPLY  0/5 replies
+  TCP 22 (SSH)    TIMEOUT   3004.6 ms
+  TCP 80 (HTTP)   TIMEOUT   3003.3 ms
+  Path            traceroute:
+                  1 to 12  * no reply
+
+Verdict:  NETWORK. Nothing answers on 172.30.0.12: no ping replies and every port times out.
+Next:     Check the power state and the console in the panel. If the VPS is running and its console works, escalate to the network team with this note.
+Reply:    Your server is not answering from our side either, so this is not your computer or your internet. I am checking the server and the network path now.

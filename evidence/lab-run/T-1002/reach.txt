@@ -1,0 +1,12 @@
+vpscheck reach 172.30.0.12   2026-12-03 20:02 UTC
+
+  DNS             ok        172.30.0.12 (IP given)
+  Ping            ok        5/5 replies, avg 0.061 ms, max 0.062 ms
+  TCP 22 (SSH)    TIMEOUT   3004.6 ms
+  TCP 80 (HTTP)   open      0.2 ms
+  Path            traceroute:
+                  1  172.30.0.12  0.037 ms
+
+Verdict:  FIREWALL. The server is up (port 80 (HTTP) open) but port 22 (SSH) gets no answer at all: something drops it.
+Next:     Check the server firewall (iptables, ufw, Windows Firewall) and any rule in the panel. Ask the customer if they changed firewall settings or installed security software.
+Reply:    Your server is online, but a firewall rule is blocking the remote access port. Did you change any firewall or security settings recently? I am checking the rules now.

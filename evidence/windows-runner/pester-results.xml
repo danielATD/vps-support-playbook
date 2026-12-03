@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="12" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2026-12-03" time="20:04:57">
+  <environment cwd="D:\a\vps-support-playbook\vps-support-playbook" clr-version="10.0.15" user-domain="runnervmadfh8" platform="Microsoft Windows Server 2025 Datacenter|C:\Windows|\Device\Harddisk0\Partition3" user="runneradmin" nunit-version="2.5.8.0" machine-name="runnervmadfh8" os-version="10.0.26100" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="7.1849" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="D:\a\vps-support-playbook\vps-support-playbook\windows\tests\VpsSupport.Tests.ps1" executed="True" result="Success" success="True" time="7.1849" asserts="0" description="D:\a\vps-support-playbook\vps-support-playbook\windows\tests\VpsSupport.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Get-RdpVerdict" executed="True" result="Success" success="True" time="0.2788" asserts="0" description="Get-RdpVerdict">
+            <results>
+              <test-case description="blames the system setting when Remote Desktop is turned off" name="Get-RdpVerdict.blames the system setting when Remote Desktop is turned off" time="0.1266" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="checks the setting before the service" name="Get-RdpVerdict.checks the setting before the service" time="0.0102" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="blames the service when TermService is stopped" name="Get-RdpVerdict.blames the service when TermService is stopped" time="0.0092" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="blames the service when nothing listens" name="Get-RdpVerdict.blames the service when nothing listens" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="blames the firewall when every Remote Desktop rule is off" name="Get-RdpVerdict.blames the firewall when every Remote Desktop rule is off" time="0.0125" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="blames the system when the system drive is almost full" name="Get-RdpVerdict.blames the system when the system drive is almost full" time="0.0125" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="tells the customer the right port when RDP runs on another one" name="Get-RdpVerdict.tells the customer the right port when RDP runs on another one" time="0.0086" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="points to the customer side when everything on the server is fine" name="Get-RdpVerdict.points to the customer side when everything on the server is fine" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Test-VpsPort" executed="True" result="Success" success="True" time="3.2021" asserts="0" description="Test-VpsPort">
+            <results>
+              <test-case description="reports Open for a port with a listener" name="Test-VpsPort.reports Open for a port with a listener" time="0.0658" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="reports Refused for a closed local port" name="Test-VpsPort.reports Refused for a closed local port" time="2.018" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="reports Timeout for an address that drops packets" name="Test-VpsPort.reports Timeout for an address that drops packets" time="0.8314" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Get-RdpState on this machine" executed="True" result="Success" success="True" time="6.5615" asserts="0" description="Get-RdpState on this machine">
+            <results>
+              <test-case description="returns every field the verdict needs" name="Get-RdpState on this machine.returns every field the verdict needs" time="3.3516" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

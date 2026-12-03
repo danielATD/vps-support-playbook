@@ -1,0 +1,3 @@
+# T-1001  fault: sshd stopped
+$ docker exec vps-ubuntu pkill -x sshd  (exit 0)
+$ docker exec vps-ubuntu /usr/sbin/sshd  (exit 0)

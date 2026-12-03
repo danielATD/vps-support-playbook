@@ -1,0 +1,12 @@
+vpscheck reach 172.30.0.11   2026-12-03 20:01 UTC
+
+  DNS             ok        172.30.0.11 (IP given)
+  Ping            ok        5/5 replies, avg 0.053 ms, max 0.06 ms
+  TCP 22 (SSH)    REFUSED   1.5 ms
+  TCP 80 (HTTP)   open      0.1 ms
+  Path            traceroute:
+                  1  172.30.0.11  0.030 ms
+
+Verdict:  SERVICE. The server answers, but nothing is listening on port 22 (SSH).
+Next:     Open the console and check the service (sshd, TermService) and the port it listens on. Start it and read its log.
+Reply:    Your server is online, but the remote access service on it is not running, so it refuses the connection. I can check it from the console; nothing is lost on the server.

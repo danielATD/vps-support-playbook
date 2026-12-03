@@ -1,0 +1,29 @@
+{
+  "result": {
+    "host": "vps-7731.lab-broker-vps.invalid",
+    "checked_at": "2026-12-03 20:03 UTC",
+    "dns": {
+      "ok": false,
+      "addresses": [],
+      "literal": false,
+      "ms": 15.8,
+      "error": "[Errno -2] Name or service not known"
+    },
+    "ip": null,
+    "ping": null,
+    "ports": [],
+    "trace": null,
+    "tls": null
+  },
+  "verdict": [
+    {
+      "layer": "dns",
+      "summary": "vps-7731.lab-broker-vps.invalid does not resolve: [Errno -2] Name or service not known.",
+      "next": "Check the record at the DNS provider (A record, typo, expired domain). Try the server IP directly.",
+      "customer": "The name you are using does not point to any server right now, so the connection never starts. Can you try with the IP address from your welcome email?",
+      "evidence": [
+        "DNS lookup failed: [Errno -2] Name or service not known"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "State": {
+    "Computer": "runnervmadfh8",
+    "OS": "Microsoft Windows Server 2025 Datacenter",
+    "RdpEnabled": true,
+    "NlaRequired": true,
+    "Port": 3389,
+    "ServiceStatus": "Running",
+    "FirewallRules": 3,
+    "FirewallEnabled": 3,
+    "Listening": true,
+    "SystemDriveFreePct": 19.8,
+    "MemoryFreePct": 83.3,
+    "LastBoot": "2026-12-03 19:59",
+    "PendingReboot": false
+  },
+  "LocalPort": {
+    "ComputerName": "127.0.0.1",
+    "Port": 3389,
+    "State": "Open",
+    "Ms": 0.5
+  },
+  "Verdict": {
+    "Layer": "client",
+    "Summary": "Remote Desktop is on, the service runs, the port listens and the firewall allows it.",
+    "Next": "Test the port from outside (vpscheck reach), then look at the customer side: address, credentials, their network."
+  }
+}

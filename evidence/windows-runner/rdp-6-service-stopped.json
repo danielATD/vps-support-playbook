@@ -1,0 +1,28 @@
+{
+  "State": {
+    "Computer": "runnervmadfh8",
+    "OS": "Microsoft Windows Server 2025 Datacenter",
+    "RdpEnabled": true,
+    "NlaRequired": true,
+    "Port": 3389,
+    "ServiceStatus": "Stopped",
+    "FirewallRules": 3,
+    "FirewallEnabled": 3,
+    "Listening": false,
+    "SystemDriveFreePct": 19.8,
+    "MemoryFreePct": 83.4,
+    "LastBoot": "2026-12-03 19:59",
+    "PendingReboot": false
+  },
+  "LocalPort": {
+    "ComputerName": "127.0.0.1",
+    "Port": 3389,
+    "State": "Timeout",
+    "Ms": 2004.0
+  },
+  "Verdict": {
+    "Layer": "service",
+    "Summary": "The Remote Desktop service (TermService) is Stopped.",
+    "Next": "Start-Service TermService from the console, then read the System log for why it stopped."
+  }
+}

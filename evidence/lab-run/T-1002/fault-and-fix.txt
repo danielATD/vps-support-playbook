@@ -1,0 +1,3 @@
+# T-1002  fault: iptables rule drops port 22
+$ docker exec vps-debian iptables -I INPUT -p tcp --dport 22 -j DROP  (exit 0)
+$ docker exec vps-debian iptables -D INPUT -p tcp --dport 22 -j DROP  (exit 0)

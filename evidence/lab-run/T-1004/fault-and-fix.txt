@@ -1,0 +1,4 @@
+# T-1004  fault: /data filled to 100%
+$ docker exec vps-debian sh -c dd if=/dev/zero of=/data/fill bs=1M count=40 2>&1 | tail -1; true  (exit 0)
+33554432 bytes (34 MB, 32 MiB) copied, 0.0132598 s, 2.5 GB/s
+$ docker exec vps-debian rm -f /data/fill  (exit 0)

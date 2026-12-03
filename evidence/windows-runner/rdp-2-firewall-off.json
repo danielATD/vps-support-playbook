@@ -1,0 +1,28 @@
+{
+  "State": {
+    "Computer": "runnervmadfh8",
+    "OS": "Microsoft Windows Server 2025 Datacenter",
+    "RdpEnabled": true,
+    "NlaRequired": true,
+    "Port": 3389,
+    "ServiceStatus": "Running",
+    "FirewallRules": 3,
+    "FirewallEnabled": 0,
+    "Listening": true,
+    "SystemDriveFreePct": 19.8,
+    "MemoryFreePct": 83.0,
+    "LastBoot": "2026-12-03 19:59",
+    "PendingReboot": false
+  },
+  "LocalPort": {
+    "ComputerName": "127.0.0.1",
+    "Port": 3389,
+    "State": "Open",
+    "Ms": 0.5
+  },
+  "Verdict": {
+    "Layer": "firewall",
+    "Summary": "Windows Firewall has no enabled inbound rule for Remote Desktop (3 rules, all off).",
+    "Next": "Enable-NetFirewallRule -DisplayGroup \"Remote Desktop\", after confirming the customer did not turn it off on purpose."
+  }
+}

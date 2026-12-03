@@ -1,0 +1,24 @@
+### Fault: Remote Desktop turned off in the system settings
+PS> Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 1
+
+Computer           : runnervmadfh8
+OS                 : Microsoft Windows Server 2025 Datacenter
+RdpEnabled         : False
+NlaRequired        : True
+Port               : 3389
+ServiceStatus      : Running
+FirewallRules      : 3
+FirewallEnabled    : 3
+Listening          : False
+SystemDriveFreePct : 19.8
+MemoryFreePct      : 83.3
+LastBoot           : 2026-12-03 19:59
+PendingReboot      : False
+
+
+Local test of port 3389: Timeout in 2000.8 ms
+
+Verdict: SYSTEM. Remote Desktop is turned off in the system settings (fDenyTSConnections = 1).
+Next:    From the console: System Properties, Remote, Allow remote connections. Or Set-ItemProperty fDenyTSConnections 0.
+
+exit code 2

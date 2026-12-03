@@ -1,0 +1,15 @@
+vpscheck inside   host vps-debian, Debian GNU/Linux 12 (bookworm), no systemd (container)
+
+  Service sshd         ok    pgrep -x sshd: running, pid 10
+  Service nginx        ok    pgrep -x nginx: running, pid 12
+  Listening on 22      ok    ss -ltn shows port 22 in LISTEN
+  Listening on 80      ok    ss -ltn shows port 80 in LISTEN
+  Firewall             ok    INPUT policy ACCEPT, dropped ports none
+  DNS resolver         CRIT  deb.debian.org does not resolve, nameserver 127.0.0.11 in /etc/resolv.conf
+  Disk /               ok    40.3% used, 88259 MB free
+  Disk /data           ok    0.0% used, 32 MB free
+  Memory               ok    15029 MB available of 15983 MB (94.0%)
+  CPU load             ok    load 0.25 on 4 CPUs
+
+Verdict:  SYSTEM. DNS resolver: deb.debian.org does not resolve, nameserver 127.0.0.11 in /etc/resolv.conf.
+Next:     point /etc/resolv.conf (or netplan, or systemd-resolved) to a working resolver

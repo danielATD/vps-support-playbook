@@ -1,0 +1,40 @@
+Pester v6.2.0
+
+Running tests from 1 files.
+
+Running tests from 'D:\a\vps-support-playbook\vps-support-playbook\windows\tests\VpsSupport.Tests.ps1'
+Describing Get-RdpVerdict
+  [+] blames the system setting when Remote Desktop is turned off
+ 100ms
+  [+] checks the setting before the service
+ 8ms
+  [+] blames the service when TermService is stopped
+ 6ms
+  [+] blames the service when nothing listens
+ 5ms
+  [+] blames the firewall when every Remote Desktop rule is off
+ 9ms
+  [+] blames the system when the system drive is almost full
+ 9ms
+  [+] tells the customer the right port when RDP runs on another one
+ 6ms
+  [+] points to the customer side when everything on the server is fine
+ 3ms
+
+Describing Test-VpsPort
+  [+] reports Open for a port with a listener
+ 63ms
+  [+] reports Refused for a closed local port
+ 2.01s
+  [+] reports Timeout for an address that drops packets
+ 827ms
+
+Describing Get-RdpState on this machine
+  [+] returns every field the verdict needs
+ 3.35s
+Tests completed in 7.18s
+Tests Passed: 12, 
+Failed: 0, 
+Skipped: 0, 
+Inconclusive: 0, 
+NotRun: 0

@@ -1,0 +1,90 @@
+{
+  "result": {
+    "host": "vps-ubuntu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "init": "no systemd (container)",
+    "checks": [
+      {
+        "check": "Service sshd",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x sshd: running, pid 64",
+        "fix": ""
+      },
+      {
+        "check": "Service nginx",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x nginx: running, pid 12",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 22",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 22 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 80",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 80 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Firewall",
+        "status": "ok",
+        "layer": "firewall",
+        "detail": "INPUT policy ACCEPT, dropped ports none",
+        "fix": ""
+      },
+      {
+        "check": "DNS resolver",
+        "status": "crit",
+        "layer": "system",
+        "detail": "deb.debian.org does not resolve, nameserver 192.0.2.53 in /etc/resolv.conf",
+        "fix": "point /etc/resolv.conf (or netplan, or systemd-resolved) to a working resolver"
+      },
+      {
+        "check": "Disk /",
+        "status": "ok",
+        "layer": "system",
+        "detail": "40.3% used, 88259 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Disk /data",
+        "status": "ok",
+        "layer": "system",
+        "detail": "0.0% used, 32 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Memory",
+        "status": "ok",
+        "layer": "system",
+        "detail": "15023 MB available of 15983 MB (94.0%)",
+        "fix": ""
+      },
+      {
+        "check": "CPU load",
+        "status": "ok",
+        "layer": "system",
+        "detail": "load 0.54 on 4 CPUs",
+        "fix": ""
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "layer": "system",
+      "summary": "DNS resolver: deb.debian.org does not resolve, nameserver 192.0.2.53 in /etc/resolv.conf.",
+      "next": "point /etc/resolv.conf (or netplan, or systemd-resolved) to a working resolver",
+      "customer": "",
+      "evidence": [
+        "DNS resolver CRIT: deb.debian.org does not resolve, nameserver 192.0.2.53 in /etc/resolv.conf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+vpscheck reach 172.30.0.11   2026-12-03 20:01 UTC
+
+  DNS             ok        172.30.0.11 (IP given)
+  Ping            ok        5/5 replies, avg 0.06 ms, max 0.065 ms
+  TCP 443 (HTTPS) open      1.5 ms
+  TLS 443         PROBLEM   certificate is self-signed, browsers will warn
+
+Verdict:  SERVICE. TLS on port 443: certificate is self-signed, browsers will warn.
+Next:     Check the certificate on the server (renewal, name, chain).
+Reply:    The secure certificate on your site has a problem, so browsers show a warning. I am checking it.

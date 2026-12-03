@@ -1,0 +1,24 @@
+### Fix: service started
+PS> Start-Service TermService
+
+Computer           : runnervmadfh8
+OS                 : Microsoft Windows Server 2025 Datacenter
+RdpEnabled         : True
+NlaRequired        : True
+Port               : 3389
+ServiceStatus      : Running
+FirewallRules      : 3
+FirewallEnabled    : 3
+Listening          : True
+SystemDriveFreePct : 19.8
+MemoryFreePct      : 83.3
+LastBoot           : 2026-12-03 19:59
+PendingReboot      : False
+
+
+Local test of port 3389: Open in 0.5 ms
+
+Verdict: CLIENT. Remote Desktop is on, the service runs, the port listens and the firewall allows it.
+Next:    Test the port from outside (vpscheck reach), then look at the customer side: address, credentials, their network.
+
+exit code 0

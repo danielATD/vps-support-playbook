@@ -1,0 +1,15 @@
+vpscheck inside   host vps-debian, Debian GNU/Linux 12 (bookworm), no systemd (container)
+
+  Service sshd         ok    pgrep -x sshd: running, pid 10
+  Service nginx        ok    pgrep -x nginx: running, pid 12
+  Listening on 22      ok    ss -ltn shows port 22 in LISTEN
+  Listening on 80      ok    ss -ltn shows port 80 in LISTEN
+  Firewall             CRIT  INPUT policy ACCEPT, dropped ports [22]. Blocks 22: -A INPUT -p tcp -m tcp --dport 22 -j DROP
+  DNS resolver         ok    deb.debian.org resolves to 151.101.162.132 (nameserver 127.0.0.11)
+  Disk /               ok    40.3% used, 88259 MB free
+  Disk /data           ok    0.0% used, 32 MB free
+  Memory               ok    15008 MB available of 15983 MB (93.9%)
+  CPU load             ok    load 0.38 on 4 CPUs
+
+Verdict:  FIREWALL. Firewall: INPUT policy ACCEPT, dropped ports [22]. Blocks 22: -A INPUT -p tcp -m tcp --dport 22 -j DROP.
+Next:     remove the rule (iptables -D ...) or allow the port, after confirming with the customer that nobody added it on purpose

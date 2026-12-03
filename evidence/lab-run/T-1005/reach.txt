@@ -1,0 +1,12 @@
+vpscheck reach 172.30.0.11   2026-12-03 20:03 UTC
+
+  DNS             ok        172.30.0.11 (IP given)
+  Ping            ok        5/5 replies, avg 200.087 ms, max 200.176 ms
+  TCP 22 (SSH)    open      201.6 ms
+  TCP 80 (HTTP)   open      200.1 ms
+  Path            traceroute:
+                  1  172.30.0.11  200.040 ms
+
+Verdict:  NETWORK. The server answers, but slowly: 201.6 ms (limit 150 ms).
+Next:     Compare with the usual latency for that location, run the trace again and check for loss. If the path is slow, escalate to the network team with the trace.
+Reply:    Your server is reachable, but the connection is slower than it should be. I am measuring the route now and will tell you what I find.

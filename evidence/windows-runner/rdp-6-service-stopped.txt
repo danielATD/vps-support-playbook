@@ -1,0 +1,24 @@
+### Fault: the Remote Desktop service stopped
+PS> Stop-Service TermService -Force
+
+Computer           : runnervmadfh8
+OS                 : Microsoft Windows Server 2025 Datacenter
+RdpEnabled         : True
+NlaRequired        : True
+Port               : 3389
+ServiceStatus      : Stopped
+FirewallRules      : 3
+FirewallEnabled    : 3
+Listening          : False
+SystemDriveFreePct : 19.8
+MemoryFreePct      : 83.4
+LastBoot           : 2026-12-03 19:59
+PendingReboot      : False
+
+
+Local test of port 3389: Timeout in 2006.9 ms
+
+Verdict: SERVICE. The Remote Desktop service (TermService) is Stopped.
+Next:    Start-Service TermService from the console, then read the System log for why it stopped.
+
+exit code 2

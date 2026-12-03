@@ -1,0 +1,15 @@
+vpscheck inside   host vps-debian, Debian GNU/Linux 12 (bookworm), no systemd (container)
+
+  Service sshd         ok    pgrep -x sshd: running, pid 10
+  Service nginx        ok    pgrep -x nginx: running, pid 12
+  Listening on 22      ok    ss -ltn shows port 22 in LISTEN
+  Listening on 80      ok    ss -ltn shows port 80 in LISTEN
+  Firewall             ok    INPUT policy ACCEPT, dropped ports none
+  DNS resolver         ok    deb.debian.org resolves to 140.248.146.132 (nameserver 127.0.0.11)
+  Disk /               ok    40.3% used, 88259 MB free
+  Disk /data           CRIT  100.0% used, 0 MB free
+  Memory               ok    14991 MB available of 15983 MB (93.8%)
+  CPU load             ok    load 0.46 on 4 CPUs
+
+Verdict:  SYSTEM. Disk /data: 100.0% used, 0 MB free.
+Next:     du -xh /data --max-depth=2 | sort -h | tail; clear logs or old files with the customer

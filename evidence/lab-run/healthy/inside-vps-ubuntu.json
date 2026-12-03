@@ -1,0 +1,88 @@
+{
+  "result": {
+    "host": "vps-ubuntu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "init": "no systemd (container)",
+    "checks": [
+      {
+        "check": "Service sshd",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x sshd: running, pid 10",
+        "fix": ""
+      },
+      {
+        "check": "Service nginx",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x nginx: running, pid 12",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 22",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 22 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 80",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 80 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Firewall",
+        "status": "ok",
+        "layer": "firewall",
+        "detail": "INPUT policy ACCEPT, dropped ports none",
+        "fix": ""
+      },
+      {
+        "check": "DNS resolver",
+        "status": "ok",
+        "layer": "system",
+        "detail": "deb.debian.org resolves to 140.248.146.132 (nameserver 127.0.0.11)",
+        "fix": ""
+      },
+      {
+        "check": "Disk /",
+        "status": "ok",
+        "layer": "system",
+        "detail": "40.3% used, 88260 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Disk /data",
+        "status": "ok",
+        "layer": "system",
+        "detail": "0.0% used, 32 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Memory",
+        "status": "ok",
+        "layer": "system",
+        "detail": "15020 MB available of 15983 MB (94.0%)",
+        "fix": ""
+      },
+      {
+        "check": "CPU load",
+        "status": "ok",
+        "layer": "system",
+        "detail": "load 0.63 on 4 CPUs",
+        "fix": ""
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "layer": "none",
+      "summary": "All checks inside the server pass.",
+      "next": "Look outside the server: network path, panel firewall, the customer's side.",
+      "customer": "",
+      "evidence": []
+    }
+  ]
+}

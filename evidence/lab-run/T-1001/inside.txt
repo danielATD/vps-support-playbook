@@ -1,0 +1,17 @@
+vpscheck inside   host vps-ubuntu, Ubuntu 24.04.5 LTS, no systemd (container)
+
+  Service sshd         CRIT  pgrep -x sshd: no process
+  Service nginx        ok    pgrep -x nginx: running, pid 12
+  Listening on 22      CRIT  nothing listens on port 22
+  Listening on 80      ok    ss -ltn shows port 80 in LISTEN
+  Firewall             ok    INPUT policy ACCEPT, dropped ports none
+  DNS resolver         ok    deb.debian.org resolves to 151.101.162.132 (nameserver 127.0.0.11)
+  Disk /               ok    40.3% used, 88259 MB free
+  Disk /data           ok    0.0% used, 32 MB free
+  Memory               ok    15002 MB available of 15983 MB (93.9%)
+  CPU load             ok    load 0.49 on 4 CPUs
+
+Verdict:  SERVICE. Service sshd: pgrep -x sshd: no process.
+Next:     start sshd and read its log
+Also:     SERVICE. Listening on 22: nothing listens on port 22.
+Next:     start the service or check the port in its config

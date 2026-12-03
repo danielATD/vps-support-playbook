@@ -1,0 +1,90 @@
+{
+  "result": {
+    "host": "vps-debian",
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "init": "no systemd (container)",
+    "checks": [
+      {
+        "check": "Service sshd",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x sshd: running, pid 10",
+        "fix": ""
+      },
+      {
+        "check": "Service nginx",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x nginx: running, pid 12",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 22",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 22 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 80",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 80 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Firewall",
+        "status": "crit",
+        "layer": "firewall",
+        "detail": "INPUT policy ACCEPT, dropped ports [22]. Blocks 22: -A INPUT -p tcp -m tcp --dport 22 -j DROP",
+        "fix": "remove the rule (iptables -D ...) or allow the port, after confirming with the customer that nobody added it on purpose"
+      },
+      {
+        "check": "DNS resolver",
+        "status": "ok",
+        "layer": "system",
+        "detail": "deb.debian.org resolves to 151.101.162.132 (nameserver 127.0.0.11)",
+        "fix": ""
+      },
+      {
+        "check": "Disk /",
+        "status": "ok",
+        "layer": "system",
+        "detail": "40.3% used, 88259 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Disk /data",
+        "status": "ok",
+        "layer": "system",
+        "detail": "0.0% used, 32 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Memory",
+        "status": "ok",
+        "layer": "system",
+        "detail": "15008 MB available of 15983 MB (93.9%)",
+        "fix": ""
+      },
+      {
+        "check": "CPU load",
+        "status": "ok",
+        "layer": "system",
+        "detail": "load 0.38 on 4 CPUs",
+        "fix": ""
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "layer": "firewall",
+      "summary": "Firewall: INPUT policy ACCEPT, dropped ports [22]. Blocks 22: -A INPUT -p tcp -m tcp --dport 22 -j DROP.",
+      "next": "remove the rule (iptables -D ...) or allow the port, after confirming with the customer that nobody added it on purpose",
+      "customer": "",
+      "evidence": [
+        "Firewall CRIT: INPUT policy ACCEPT, dropped ports [22]. Blocks 22: -A INPUT -p tcp -m tcp --dport 22 -j DROP"
+      ]
+    }
+  ]
+}

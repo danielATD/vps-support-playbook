@@ -1,0 +1,47 @@
+{
+  "result": {
+    "host": "172.30.0.11",
+    "checked_at": "2026-12-03 20:01 UTC",
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "172.30.0.11"
+      ],
+      "literal": true,
+      "ms": 0.0,
+      "error": null
+    },
+    "ip": "172.30.0.11",
+    "ping": {
+      "sent": 5,
+      "received": 5,
+      "avg_ms": 0.06,
+      "max_ms": 0.065
+    },
+    "ports": [
+      {
+        "port": 443,
+        "state": "open",
+        "ms": 1.5,
+        "error": null
+      }
+    ],
+    "tls": {
+      "ok": false,
+      "port": 443,
+      "error": "certificate is self-signed, browsers will warn"
+    },
+    "trace": null
+  },
+  "verdict": [
+    {
+      "layer": "service",
+      "summary": "TLS on port 443: certificate is self-signed, browsers will warn.",
+      "next": "Check the certificate on the server (renewal, name, chain).",
+      "customer": "The secure certificate on your site has a problem, so browsers show a warning. I am checking it.",
+      "evidence": [
+        "TLS 443: certificate is self-signed, browsers will warn"
+      ]
+    }
+  ]
+}

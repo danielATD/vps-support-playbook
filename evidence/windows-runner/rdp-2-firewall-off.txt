@@ -1,0 +1,24 @@
+### Fault: the Remote Desktop firewall rules turned off
+PS> Disable-NetFirewallRule -DisplayGroup 'Remote Desktop'
+
+Computer           : runnervmadfh8
+OS                 : Microsoft Windows Server 2025 Datacenter
+RdpEnabled         : True
+NlaRequired        : True
+Port               : 3389
+ServiceStatus      : Running
+FirewallRules      : 3
+FirewallEnabled    : 0
+Listening          : True
+SystemDriveFreePct : 19.8
+MemoryFreePct      : 83
+LastBoot           : 2026-12-03 19:59
+PendingReboot      : False
+
+
+Local test of port 3389: Open in 0.6 ms
+
+Verdict: FIREWALL. Windows Firewall has no enabled inbound rule for Remote Desktop (3 rules, all off).
+Next:    Enable-NetFirewallRule -DisplayGroup "Remote Desktop", after confirming the customer did not turn it off on purpose.
+
+exit code 2

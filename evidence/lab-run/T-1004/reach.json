@@ -1,0 +1,56 @@
+{
+  "result": {
+    "host": "172.30.0.12",
+    "checked_at": "2026-12-03 20:02 UTC",
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "172.30.0.12"
+      ],
+      "literal": true,
+      "ms": 0.0,
+      "error": null
+    },
+    "ip": "172.30.0.12",
+    "ping": {
+      "sent": 5,
+      "received": 5,
+      "avg_ms": 0.054,
+      "max_ms": 0.06
+    },
+    "ports": [
+      {
+        "port": 22,
+        "state": "open",
+        "ms": 1.5,
+        "error": null
+      },
+      {
+        "port": 80,
+        "state": "open",
+        "ms": 0.0,
+        "error": null
+      }
+    ],
+    "tls": null,
+    "trace": {
+      "tool": "traceroute",
+      "lines": [
+        "traceroute to 172.30.0.12 (172.30.0.12), 12 hops max, 60 byte packets",
+        " 1  172.30.0.12  0.032 ms"
+      ]
+    }
+  },
+  "verdict": [
+    {
+      "layer": "client",
+      "summary": "Everything answers from here, in normal time.",
+      "next": "Ask the customer for the exact error, a screenshot, the address and port they use, and whether another network (phone hotspot) works.",
+      "customer": "From our side your server is online and answering normally. Could you send me a screenshot of the error and the address you are connecting to? Also try once from your phone's hotspot, it tells us if the problem is on your local network.",
+      "evidence": [
+        "TCP 22 (SSH) open in 1.5 ms",
+        "TCP 80 (HTTP) open in 0.0 ms"
+      ]
+    }
+  ]
+}

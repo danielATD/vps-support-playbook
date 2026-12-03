@@ -1,0 +1,57 @@
+{
+  "result": {
+    "host": "172.30.0.11",
+    "checked_at": "2026-12-03 20:03 UTC",
+    "dns": {
+      "ok": true,
+      "addresses": [
+        "172.30.0.11"
+      ],
+      "literal": true,
+      "ms": 0.0,
+      "error": null
+    },
+    "ip": "172.30.0.11",
+    "ping": {
+      "sent": 5,
+      "received": 5,
+      "avg_ms": 200.087,
+      "max_ms": 200.176
+    },
+    "ports": [
+      {
+        "port": 22,
+        "state": "open",
+        "ms": 201.6,
+        "error": null
+      },
+      {
+        "port": 80,
+        "state": "open",
+        "ms": 200.1,
+        "error": null
+      }
+    ],
+    "tls": null,
+    "trace": {
+      "tool": "traceroute",
+      "lines": [
+        "traceroute to 172.30.0.11 (172.30.0.11), 12 hops max, 60 byte packets",
+        " 1  172.30.0.11  200.040 ms"
+      ]
+    }
+  },
+  "verdict": [
+    {
+      "layer": "network",
+      "summary": "The server answers, but slowly: 201.6 ms (limit 150 ms).",
+      "next": "Compare with the usual latency for that location, run the trace again and check for loss. If the path is slow, escalate to the network team with the trace.",
+      "customer": "Your server is reachable, but the connection is slower than it should be. I am measuring the route now and will tell you what I find.",
+      "evidence": [
+        "ping avg 200.087 ms, max 200.176 ms",
+        "TCP 22 (SSH) connect 201.6 ms",
+        "TCP 80 (HTTP) connect 200.1 ms"
+      ]
+    }
+  ]
+}

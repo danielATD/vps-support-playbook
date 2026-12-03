@@ -1,0 +1,3 @@
+NAME         IMAGE            COMMAND       SERVICE      CREATED         STATUS         PORTS
+vps-debian   lab-vps-debian   "/start.sh"   vps-debian   6 seconds ago   Up 5 seconds   
+vps-ubuntu   lab-vps-ubuntu   "/start.sh"   vps-ubuntu   6 seconds ago   Up 5 seconds   

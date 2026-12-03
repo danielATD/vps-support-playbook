@@ -1,0 +1,12 @@
+vpscheck reach 172.30.0.11   2026-12-03 20:02 UTC
+
+  DNS             ok        172.30.0.11 (IP given)
+  Ping            ok        5/5 replies, avg 0.066 ms, max 0.1 ms
+  TCP 22 (SSH)    open      1.5 ms
+  TCP 80 (HTTP)   open      0.1 ms
+  Path            traceroute:
+                  1  172.30.0.11  0.030 ms
+
+Verdict:  CLIENT. Everything answers from here, in normal time.
+Next:     Ask the customer for the exact error, a screenshot, the address and port they use, and whether another network (phone hotspot) works.
+Reply:    From our side your server is online and answering normally. Could you send me a screenshot of the error and the address you are connecting to? Also try once from your phone's hotspot, it tells us if the problem is on your local network.

@@ -1,0 +1,90 @@
+{
+  "result": {
+    "host": "vps-debian",
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "init": "no systemd (container)",
+    "checks": [
+      {
+        "check": "Service sshd",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x sshd: running, pid 10",
+        "fix": ""
+      },
+      {
+        "check": "Service nginx",
+        "status": "ok",
+        "layer": "service",
+        "detail": "pgrep -x nginx: running, pid 12",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 22",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 22 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Listening on 80",
+        "status": "ok",
+        "layer": "service",
+        "detail": "ss -ltn shows port 80 in LISTEN",
+        "fix": ""
+      },
+      {
+        "check": "Firewall",
+        "status": "ok",
+        "layer": "firewall",
+        "detail": "INPUT policy ACCEPT, dropped ports none",
+        "fix": ""
+      },
+      {
+        "check": "DNS resolver",
+        "status": "ok",
+        "layer": "system",
+        "detail": "deb.debian.org resolves to 140.248.146.132 (nameserver 127.0.0.11)",
+        "fix": ""
+      },
+      {
+        "check": "Disk /",
+        "status": "ok",
+        "layer": "system",
+        "detail": "40.3% used, 88259 MB free",
+        "fix": ""
+      },
+      {
+        "check": "Disk /data",
+        "status": "crit",
+        "layer": "system",
+        "detail": "100.0% used, 0 MB free",
+        "fix": "du -xh /data --max-depth=2 | sort -h | tail; clear logs or old files with the customer"
+      },
+      {
+        "check": "Memory",
+        "status": "ok",
+        "layer": "system",
+        "detail": "14991 MB available of 15983 MB (93.8%)",
+        "fix": ""
+      },
+      {
+        "check": "CPU load",
+        "status": "ok",
+        "layer": "system",
+        "detail": "load 0.46 on 4 CPUs",
+        "fix": ""
+      }
+    ]
+  },
+  "verdict": [
+    {
+      "layer": "system",
+      "summary": "Disk /data: 100.0% used, 0 MB free.",
+      "next": "du -xh /data --max-depth=2 | sort -h | tail; clear logs or old files with the customer",
+      "customer": "",
+      "evidence": [
+        "Disk /data CRIT: 100.0% used, 0 MB free"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+vpscheck reach vps-7731.lab-broker-vps.invalid   2026-12-03 20:03 UTC
+
+  DNS             FAILED    [Errno -2] Name or service not known
+
+Verdict:  DNS. vps-7731.lab-broker-vps.invalid does not resolve: [Errno -2] Name or service not known.
+Next:     Check the record at the DNS provider (A record, typo, expired domain). Try the server IP directly.
+Reply:    The name you are using does not point to any server right now, so the connection never starts. Can you try with the IP address from your welcome email?
