@@ -26,10 +26,27 @@ def reach_text(r, findings):
     tr = r.get("trace")
     if tr and tr.get("lines"):
         out.append(f"  Path            {tr['tool']}:")
-        out += [f"                  {ln}" for ln in tr["lines"][1:] if ln.strip()]
+        out += [f"                  {ln}" for ln in squeeze_stars(tr["lines"][1:])]
     out.append("")
     out += verdict_text(findings)
     return "\n".join(out) + "\n"
+
+
+def squeeze_stars(lines):
+    """Hops with no reply at all become one line, so a dead path does not fill the screen."""
+    out, run = [], []
+    for ln in lines:
+        parts = ln.split()
+        if len(parts) == 2 and parts[1] == "*":
+            run.append(parts[0])
+            continue
+        if run:
+            out.append(f"{run[0]} to {run[-1]}  * no reply" if len(run) > 1 else f"{run[0]}  *")
+            run = []
+        out.append(ln.strip())
+    if run:
+        out.append(f"{run[0]} to {run[-1]}  * no reply" if len(run) > 1 else f"{run[0]}  *")
+    return out
 
 
 def inside_text(res, findings):
@@ -62,7 +79,7 @@ def note(ticket, customer_says, reach=None, reach_findings=None, inside=None, in
              f"**Customer says:** {customer_says}", "",
              f"**Suspected layer:** {top.get('layer', 'unknown')}. {top.get('summary', '')}", ""]
     if reach:
-        lines += [f"**Outside-in, from support ({reach['checked_at']}), target {reach['host']}" + (f" ({reach['ip']})" if reach.get("ip") else "") + ":**", ""]
+        lines += [f"**Outside-in, from support ({reach['checked_at']}), target {reach['host']}" + (f" ({reach['ip']})" if reach.get("ip") and reach["ip"] != reach["host"] else "") + ":**", ""]
         lines += [f"- {e}" for f in reach_findings for e in f["evidence"]]
         lines.append("")
     if inside:

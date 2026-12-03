@@ -57,7 +57,8 @@ Describe 'Test-VpsPort' {
         (Test-VpsPort -ComputerName 127.0.0.1 -Port $p -TimeoutMs 2000).State | Should -BeIn @('Refused', 'Timeout')
     }
     It 'reports Timeout for an address that drops packets' {
-        (Test-VpsPort -ComputerName 10.255.255.1 -Port 3389 -TimeoutMs 800).State | Should -Be 'Timeout'
+        $blackhole = '10.255.255.1'  # a private address that nobody answers
+        (Test-VpsPort -ComputerName $blackhole -Port 3389 -TimeoutMs 800).State | Should -Be 'Timeout'
     }
 }
 

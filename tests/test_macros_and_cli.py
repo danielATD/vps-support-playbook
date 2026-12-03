@@ -39,6 +39,13 @@ class Macros(unittest.TestCase):
         self.assertEqual(main(["macro", "nope"]), 2)
 
 
+class Trace(unittest.TestCase):
+    def test_silent_hops_are_squeezed(self):
+        from vpscheck.report import squeeze_stars
+        self.assertEqual(squeeze_stars([" 1  10.0.0.1  0.4 ms", " 2  *", " 3  *", " 4  *"]), ["1  10.0.0.1  0.4 ms", "2 to 4  * no reply"])
+        self.assertEqual(squeeze_stars([" 1  *", " 2  10.0.0.9  3 ms"]), ["1  *", "2  10.0.0.9  3 ms"])
+
+
 class Note(unittest.TestCase):
     def test_note_from_saved_results(self):
         reach = {"host": "203.0.113.10", "ip": "203.0.113.10", "checked_at": "2026-12-03 15:00 UTC"}
